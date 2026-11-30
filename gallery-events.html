@@ -281,6 +281,13 @@
 
     tabButtons.forEach((tab) => tab.addEventListener('click', () => activateTab(tab)));
 
+    const activateLinkedTab = () => {
+      const linked = tabButtons.find((tab) => '#' + tab.dataset.target === window.location.hash);
+      if (linked) activateTab(linked);
+    };
+    activateLinkedTab();
+    window.addEventListener('hashchange', activateLinkedTab);
+
     // Lightbox
     const lightbox = document.getElementById('lightbox');
     let lightboxImg = lightbox.querySelector('.lightbox-img');
