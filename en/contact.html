@@ -123,18 +123,14 @@
           headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: formData
         });
-
-        let data = null;
-        try { data = await response.json(); } catch (_) {}
-
-        if (response.ok && !(data && data.success === false)) {
-          statusEl.textContent = 'Thank you! Your message was sent successfully.';
-          contactForm.reset();
-        } else {
-          throw new Error('Send failed');
+        const data = await response.json();
+        if (!response.ok || ![true, 'true'].includes(data?.success)) {
+          throw new Error('Form submission not confirmed');
         }
-      } catch (error) {
-        statusEl.textContent = 'Something went wrong. Please try again or contact me via WhatsApp.';
+        statusEl.textContent = "Thank you. The form service accepted your message.";
+        contactForm.reset();
+      } catch (_) {
+        statusEl.textContent = "We couldn’t confirm that your message was sent. Please try again or use the WhatsApp links above.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove('is-loading');

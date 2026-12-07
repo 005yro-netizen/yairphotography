@@ -135,25 +135,14 @@
           headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: formData
         });
-
-        let data = null;
-        try { data = await response.json(); } catch (_) {}
-
-        if (response.ok && !(data && data.success === false)) {
-          statusEl.textContent = 'תודה! ההודעה נשלחה בהצלחה.';
-          // Success: no extra notice needed; verification is one-time by email
-          contactForm.reset();
-        } else {
-          fallbackToMailto();
-          statusEl.textContent = 'Opening email client for manual send.';
-          return;
-          throw new Error('השליחה נכשלה');
+        const data = await response.json();
+        if (!response.ok || ![true, 'true'].includes(data?.success)) {
+          throw new Error('Form submission not confirmed');
         }
-      } catch (error) {
-        fallbackToMailto();
-        statusEl.textContent = 'Opening email client for manual send.';
-        return;
-        statusEl.textContent = 'משהו השתבש. נסו שוב או צרו קשר בטלפון/וואטסאפ.';
+        statusEl.textContent = "תודה. שירות הטפסים קיבל את ההודעה.";
+        contactForm.reset();
+      } catch (_) {
+        statusEl.textContent = "לא הצלחנו לאשר שההודעה נשלחה. אפשר לנסות שוב או לפנות בוואטסאפ בקישורים למעלה.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove('is-loading');
