@@ -1,0 +1,3 @@
+# Keep local Lightroom catalog and preview caches out of the public deployment.
+exclude:
+  - "images/קיבוץ תמונות של האתר/"
